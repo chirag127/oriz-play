@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oriz-play",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./out",
+    "base_path": "/play",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Preview on workers.dev only. oriz.in/play routes attach during the Finalize stage.
+  "workers_dev": true
+}

@@ -1,0 +1,278 @@
+// Static curated trivia bank (build-time, no runtime AI).
+import { type Rng, shuffle } from './random';
+
+export type TriviaCategory = 'science' | 'india' | 'world' | 'tech' | 'nature' | 'history';
+
+export interface TriviaQuestion {
+  readonly id: string;
+  readonly category: TriviaCategory;
+  readonly question: string;
+  readonly choices: readonly [string, string, string, string];
+  readonly answerIndex: 0 | 1 | 2 | 3;
+  readonly fact: string;
+}
+
+export const TRIVIA_BANK: readonly TriviaQuestion[] = [
+  {
+    id: 'sci-1',
+    category: 'science',
+    question: 'Which planet in our solar system rotates on its side at an axial tilt of about 98 degrees?',
+    choices: ['Neptune', 'Uranus', 'Saturn', 'Venus'],
+    answerIndex: 1,
+    fact: 'Uranus rolls along its orbit with an axial tilt of 97.8 degrees, giving it 42-year-long polar summers and winters.',
+  },
+  {
+    id: 'sci-2',
+    category: 'science',
+    question: 'What is the chemical symbol for tungsten?',
+    choices: ['Tu', 'Tg', 'W', 'Tn'],
+    answerIndex: 2,
+    fact: 'W comes from wolfram, the mineral wolframite from which tungsten was isolated.',
+  },
+  {
+    id: 'sci-3',
+    category: 'science',
+    question: 'Roughly how long does sunlight take to reach Earth?',
+    choices: ['8 seconds', '8 minutes 20 seconds', '42 minutes', '2 hours'],
+    answerIndex: 1,
+    fact: 'Light travels about 150 million kilometres from the Sun to Earth in roughly 500 seconds.',
+  },
+  {
+    id: 'sci-4',
+    category: 'science',
+    question: 'Which metal is liquid at standard room temperature (25 °C)?',
+    choices: ['Gallium', 'Mercury', 'Lead', 'Tin'],
+    answerIndex: 1,
+    fact: 'Mercury melts at −38.8 °C. Gallium melts just above room temperature at 29.8 °C.',
+  },
+  {
+    id: 'sci-5',
+    category: 'science',
+    question: 'What gas makes up about 78% of Earth’s dry atmosphere?',
+    choices: ['Oxygen', 'Carbon dioxide', 'Nitrogen', 'Argon'],
+    answerIndex: 2,
+    fact: 'Dry air is roughly 78% nitrogen, 21% oxygen and 0.93% argon.',
+  },
+  {
+    id: 'sci-6',
+    category: 'science',
+    question: 'Which unit measures electrical resistance?',
+    choices: ['Volt', 'Ampere', 'Ohm', 'Watt'],
+    answerIndex: 2,
+    fact: 'Named after Georg Simon Ohm, one ohm equals one volt per ampere.',
+  },
+  {
+    id: 'ind-1',
+    category: 'india',
+    question: 'Which Indian state has the longest coastline on the mainland?',
+    choices: ['Tamil Nadu', 'Andhra Pradesh', 'Gujarat', 'Maharashtra'],
+    answerIndex: 2,
+    fact: 'Gujarat has about 1,600 km of coastline, shaped by the gulfs of Kutch and Khambhat.',
+  },
+  {
+    id: 'ind-2',
+    category: 'india',
+    question: 'In which city was India’s first metro rail service opened in 1984?',
+    choices: ['Delhi', 'Mumbai', 'Kolkata', 'Chennai'],
+    answerIndex: 2,
+    fact: 'Kolkata Metro began commercial runs on 24 October 1984 between Esplanade and Bhowanipore.',
+  },
+  {
+    id: 'ind-3',
+    category: 'india',
+    question: 'Which Indian mathematician is known for the taxi-cab number 1729?',
+    choices: ['Aryabhata', 'Srinivasa Ramanujan', 'C. V. Raman', 'Brahmagupta'],
+    answerIndex: 1,
+    fact: '1729 is the smallest positive integer expressible as the sum of two cubes in two different ways: 1³+12³ and 9³+10³.',
+  },
+  {
+    id: 'ind-4',
+    category: 'india',
+    question: 'Which river flows through the city of Srinagar?',
+    choices: ['Chenab', 'Ravi', 'Jhelum', 'Sutlej'],
+    answerIndex: 2,
+    fact: 'The Jhelum winds through Srinagar and feeds Wular Lake.',
+  },
+  {
+    id: 'ind-5',
+    category: 'india',
+    question: 'ISRO’s Chandrayaan-3 lander touched down near which region of the Moon in August 2023?',
+    choices: ['Sea of Tranquility', 'Lunar south pole region', 'Lunar north pole', 'Tycho crater rim'],
+    answerIndex: 1,
+    fact: 'Vikram landed at roughly 69.37° S, making India the first country to land near the lunar south pole.',
+  },
+  {
+    id: 'ind-6',
+    category: 'india',
+    question:
+      'Which classical dance form originated in Kerala and is known for elaborate green facial makeup?',
+    choices: ['Bharatanatyam', 'Odissi', 'Kathakali', 'Manipuri'],
+    answerIndex: 2,
+    fact: 'Kathakali pairs story-play, hand gestures (mudras) and vividly painted masks.',
+  },
+  {
+    id: 'wld-1',
+    category: 'world',
+    question: 'Which country spans the most time zones when including its overseas territories?',
+    choices: ['Russia', 'United States', 'France', 'Canada'],
+    answerIndex: 2,
+    fact: 'France spans 12 time zones across its mainland and overseas departments and territories.',
+  },
+  {
+    id: 'wld-2',
+    category: 'world',
+    question: 'What is the capital city of Australia?',
+    choices: ['Sydney', 'Melbourne', 'Canberra', 'Brisbane'],
+    answerIndex: 2,
+    fact: 'Canberra was chosen in 1908 as a planned compromise between rivals Sydney and Melbourne.',
+  },
+  {
+    id: 'wld-3',
+    category: 'world',
+    question: 'Which mountain range forms the natural border between Europe and Asia in Russia?',
+    choices: ['Alps', 'Ural Mountains', 'Carpathians', 'Pyrenees'],
+    answerIndex: 1,
+    fact: 'The Urals run roughly 2,500 km north to south from the Arctic coast to Kazakhstan.',
+  },
+  {
+    id: 'wld-4',
+    category: 'world',
+    question: 'Lake Baikal, the world’s deepest freshwater lake, lies in which country?',
+    choices: ['Mongolia', 'Kazakhstan', 'Russia', 'Canada'],
+    answerIndex: 2,
+    fact: 'Baikal reaches 1,642 m deep and holds roughly a fifth of the world’s unfrozen surface freshwater.',
+  },
+  {
+    id: 'wld-5',
+    category: 'world',
+    question: 'Which continent has the largest number of sovereign countries?',
+    choices: ['Asia', 'Europe', 'Africa', 'South America'],
+    answerIndex: 2,
+    fact: 'Africa has 54 UN-recognised sovereign states.',
+  },
+  {
+    id: 'tec-1',
+    category: 'tech',
+    question: 'What does the HTTP status code 418 playfully stand for in RFC 2324?',
+    choices: ['Too many redirects', 'I am a teapot', 'Upgrade required', 'Payload too small'],
+    answerIndex: 1,
+    fact: 'RFC 2324 (1998) defined the April Fools Hyper Text Coffee Pot Control Protocol.',
+  },
+  {
+    id: 'tec-2',
+    category: 'tech',
+    question: 'How many bits are in one IPv4 address?',
+    choices: ['16', '32', '64', '128'],
+    answerIndex: 1,
+    fact: 'IPv4 uses four 8-bit octets (32 bits); IPv6 expands this to 128 bits.',
+  },
+  {
+    id: 'tec-3',
+    category: 'tech',
+    question: 'Who created the Git version-control system in 2005?',
+    choices: ['Ken Thompson', 'Guido van Rossum', 'Linus Torvalds', 'Tim Berners-Lee'],
+    answerIndex: 2,
+    fact: 'Linus Torvalds wrote Git in two weeks to manage Linux kernel development.',
+  },
+  {
+    id: 'tec-4',
+    category: 'tech',
+    question: 'Which data structure follows the Last-In, First-Out (LIFO) rule?',
+    choices: ['Queue', 'Stack', 'Hash table', 'Binary heap'],
+    answerIndex: 1,
+    fact: 'A stack pushes and pops from the same top end, like a pile of plates.',
+  },
+  {
+    id: 'tec-5',
+    category: 'tech',
+    question: 'What does the "S" in HTTPS stand for?',
+    choices: ['Simple', 'Static', 'Secure', 'Signed'],
+    answerIndex: 2,
+    fact: 'HTTPS wraps HTTP inside TLS encryption to protect data in transit.',
+  },
+  {
+    id: 'nat-1',
+    category: 'nature',
+    question: 'How many hearts does an octopus have?',
+    choices: ['One', 'Two', 'Three', 'Four'],
+    answerIndex: 2,
+    fact: 'Two branchial hearts pump blood through the gills and one systemic heart pumps it through the body.',
+  },
+  {
+    id: 'nat-2',
+    category: 'nature',
+    question: 'Which bird is capable of flying backward as well as hovering in place?',
+    choices: ['Kingfisher', 'Hummingbird', 'Swift', 'Swallow'],
+    answerIndex: 1,
+    fact: 'A hummingbird’s shoulder joint rotates its wing in a figure-eight pattern.',
+  },
+  {
+    id: 'nat-3',
+    category: 'nature',
+    question: 'Bananas grow on what kind of plant botanically?',
+    choices: ['A hardwood tree', 'A giant herb', 'A woody vine', 'A palm tree'],
+    answerIndex: 1,
+    fact: 'The banana trunk is a pseudostem made of tightly rolled leaf stalks, not wood.',
+  },
+  {
+    id: 'nat-4',
+    category: 'nature',
+    question: 'Which mammal is capable of true sustained flight?',
+    choices: ['Flying squirrel', 'Sugar glider', 'Bat', 'Colugo'],
+    answerIndex: 2,
+    fact: 'Bats are the only mammals with powered flight; the others glide between trees.',
+  },
+  {
+    id: 'nat-5',
+    category: 'nature',
+    question: 'What is the hardest naturally occurring mineral on the Mohs scale?',
+    choices: ['Corundum', 'Quartz', 'Topaz', 'Diamond'],
+    answerIndex: 3,
+    fact: 'Diamond sits at 10 on the Mohs scratch-hardness scale.',
+  },
+  {
+    id: 'his-1',
+    category: 'history',
+    question: 'The Rosetta Stone helped scholars decipher which ancient writing system?',
+    choices: ['Cuneiform', 'Egyptian hieroglyphs', 'Linear B', 'Indus script'],
+    answerIndex: 1,
+    fact: 'Its parallel Greek and Demotic texts let Jean-François Champollion unlock hieroglyphs in 1822.',
+  },
+  {
+    id: 'his-2',
+    category: 'history',
+    question: 'Which ancient university flourished in Bihar from the 5th to the 12th century CE?',
+    choices: ['Takshashila', 'Nalanda', 'Ujjain', 'Kanchipuram'],
+    answerIndex: 1,
+    fact: 'Nalanda drew scholars from across Asia and housed a renowned multi-storey library.',
+  },
+  {
+    id: 'his-3',
+    category: 'history',
+    question: 'In what year did Johannes Gutenberg’s movable-type printing press appear in Europe?',
+    choices: ['Around 1340', 'Around 1440', 'Around 1540', 'Around 1640'],
+    answerIndex: 1,
+    fact: 'Gutenberg developed his metal movable-type press in Mainz in the 1440s.',
+  },
+  {
+    id: 'his-4',
+    category: 'history',
+    question: 'Which ship completed the first circumnavigation of Earth in 1522?',
+    choices: ['Santa Maria', 'Victoria', 'Golden Hind', 'Endeavour'],
+    answerIndex: 1,
+    fact: 'Led home by Juan Sebastián Elcano, Victoria was the only vessel of Magellan’s five to return to Spain.',
+  },
+  {
+    id: 'his-5',
+    category: 'history',
+    question: 'Which empire built the rock-cut city of Petra in modern-day Jordan?',
+    choices: ['Nabataean Kingdom', 'Assyrian Empire', 'Phoenicia', 'Minoan Crete'],
+    answerIndex: 0,
+    fact: 'The Nabataeans carved Petra’s rose-sandstone facades and clever water cisterns along desert trade routes.',
+  },
+];
+
+export function buildQuiz(category: TriviaCategory | 'all', count: number, rng: Rng): TriviaQuestion[] {
+  const pool = category === 'all' ? TRIVIA_BANK : TRIVIA_BANK.filter((q) => q.category === category);
+  return shuffle(pool, rng).slice(0, Math.min(count, pool.length));
+}
