@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label, NativeSelect } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { CHARACTER_CHAT_FEATURE } from '@/lib/ai';
 import {
   ACCENTS,
   buildCharacterSystemPrompt,
@@ -277,7 +278,7 @@ export function CharactersGame() {
   const [activeId, setActiveId] = useState<string>(STARTER_CHARACTERS[0]?.id ?? '');
   const [editing, setEditing] = useState<Character | null>(null);
   const [message, setMessage] = useState('');
-  const client = useAiPlay();
+  const client = useAiPlay(CHARACTER_CHAT_FEATURE);
 
   useEffect(() => {
     const token = new URLSearchParams(window.location.search).get('c');

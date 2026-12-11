@@ -25,5 +25,9 @@ generated:
 
 - Pure TypeScript logic lives under `lib/games/` and is unit-tested with Vitest.
 - Local scores and custom characters persist via Zustand (`lib/store.ts`) with `skipHydration: true` and post-mount `rehydrate()` in `PlayShell.tsx`.
-- Only `story-dice` and `characters` call runtime AI through `lib/ai.ts`, which wraps `@chirag127/ai-settings` and `@chirag127/oz-ai` and strips `gemini` unconditionally.
+- Only `story-dice` and `characters` call runtime AI through `lib/ai.ts`, which wraps `@chirag127/ai-settings` 0.2.0 and `@chirag127/oz-ai` 3.0.0 and strips `gemini` unconditionally.
+- The kit's default chain runs in order: g4f tiers, Pollinations, GrexLabs, Chrome AI, WebLLM, then the user's own keys. `lib/ai.ts` declares one `AiFeature` per AI screen (`PLAY_AI_FEATURES`). `createPlayAiClient(feature)` sets each request's privacy to `privacyFor(settings, id, floor)`.
+- `play.story-opening` has no floor (`any`), because the prompt is only the dice roll. `play.character-chat` has the floor `no-log`, because players type free text. This floor skips g4f, GrexLabs and AI Horde, so Pollinations answers first.
+- The shared settings page (`https://oriz.in/settings/`, the header gear) should list `PLAY_AI_FEATURES`. Play itself renders no settings panel.
+- The shell is `@chirag127/layout` 0.2.0. It has a collapsible sidebar: a 56 px rail that opens a 256 px overlay on hover or focus.
 - `ToolPage.tsx` omits `<AdSlot>` whenever `tool.aiRuntime` is `true`, and `RootLayout` sets `autoAds={false}` on `AdsProvider`.

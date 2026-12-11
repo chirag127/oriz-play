@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { STORY_SYSTEM_PROMPT } from '@/lib/ai';
+import { STORY_OPENING_FEATURE, STORY_SYSTEM_PROMPT } from '@/lib/ai';
 import { cryptoRng, mulberry32 } from '@/lib/games/random';
 import {
   clampDice,
@@ -41,7 +41,7 @@ export function StoryDiceGame() {
   const [roll, setRoll] = useState<StoryRoll>(INITIAL);
   const [story, setStory] = useState('');
   const [message, setMessage] = useState('Tap Roll for a new set of story sparks.');
-  const client = useAiPlay();
+  const client = useAiPlay(STORY_OPENING_FEATURE);
 
   useEffect(() => {
     const token = new URLSearchParams(window.location.search).get('r');

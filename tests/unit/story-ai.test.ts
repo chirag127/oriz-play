@@ -1,6 +1,12 @@
-import { defaultSettings } from '@chirag127/ai-settings';
+import { createAiSettingsStore, defaultSettings, privacyFor } from '@chirag127/ai-settings';
 import { describe, expect, it } from 'vitest';
-import { stripGemini } from '@/lib/ai';
+import {
+  CHARACTER_CHAT_FEATURE,
+  createPlayAiStore,
+  PLAY_AI_FEATURES,
+  STORY_OPENING_FEATURE,
+  stripGemini,
+} from '@/lib/ai';
 import {
   buildCharacterSystemPrompt,
   chatFileSlug,
@@ -67,5 +73,25 @@ describe('persona / AI characters', () => {
     expect(cleaned.order).not.toContain('gemini');
     expect(cleaned.enabled.gemini).toBe(false);
     expect(cleaned.keys.gemini).toBeUndefined();
+  });
+
+  it('declares one AI feature per runtime AI screen, with a no-log floor for free-text character chat', () => {
+    expect(PLAY_AI_FEATURES.map((f) => f.id)).toEqual(['play.story-opening', 'play.character-chat']);
+    const base = defaultSettings();
+    expect(privacyFor(base, CHARACTER_CHAT_FEATURE.id, CHARACTER_CHAT_FEATURE.floor)).toBe('no-log');
+    // The user can only make it stricter, never looser than the floor.
+    const looser = { ...base, featurePrivacy: { [CHARACTER_CHAT_FEATURE.id]: 'any' as const } };
+    expect(privacyFor(looser, CHARACTER_CHAT_FEATURE.id, CHARACTER_CHAT_FEATURE.floor)).toBe('no-log');
+    const stricter = { ...base, featurePrivacy: { [CHARACTER_CHAT_FEATURE.id]: 'local' as const } };
+    expect(privacyFor(stricter, CHARACTER_CHAT_FEATURE.id, CHARACTER_CHAT_FEATURE.floor)).toBe('local');
+    expect(privacyFor(base, STORY_OPENING_FEATURE.id)).toBe('any');
+  });
+
+  it('keeps the Play store wrapper complete (export and import pass through, Gemini stays stripped)', () => {
+    const store = createPlayAiStore(createAiSettingsStore({ storage: null }));
+    store.update({ enabled: { gemini: true } });
+    expect(store.get().enabled.gemini).toBe(false);
+    expect(JSON.parse(store.exportJson()).format).toBe('oz-ai-settings');
+    expect(() => store.importJson(store.exportJson())).not.toThrow();
   });
 });
