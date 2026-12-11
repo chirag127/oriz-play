@@ -18,7 +18,89 @@ import {
   validateCharacter,
 } from '@/lib/games/persona';
 import { mulberry32 } from '@/lib/games/random';
-import { clampDice, decodeRoll, encodeRoll, rollStory, rollToText } from '@/lib/games/story-dice';
+import {
+  clampDice,
+  decodeRoll,
+  encodeRoll,
+  HISTORY_LIMIT,
+  PROMPT_COMBINATIONS,
+  PROMPT_PARTS,
+  promptPack,
+  pushHistory,
+  rollStory,
+  rollToText,
+  STORY_DICE,
+  type StoryRoll,
+  THIS_OR_THAT,
+  WOULD_YOU_RATHER,
+} from '@/lib/games/story-dice';
+
+describe('story-dice rolls (ported from oriz-story-dice)', () => {
+  it('gives one face per die, each from its own die, for every count', () => {
+    const rng = mulberry32(7);
+    for (let n = 1; n <= STORY_DICE.length; n += 1) {
+      const rolled = rollStory('dice', n, rng);
+      if (rolled.mode !== 'dice') throw new Error('expected dice');
+      expect(rolled.faces).toHaveLength(n);
+      rolled.faces.forEach((face, i) => {
+        expect(STORY_DICE[i]?.faces.some((f) => f.id === face.id)).toBe(true);
+      });
+    }
+  });
+
+  it('pulls dilemmas and pairs from their pools and formats them', () => {
+    const rng = mulberry32(11);
+    const wyr = rollStory('wyr', 1, rng);
+    const tot = rollStory('tot', 1, rng);
+    if (wyr.mode !== 'wyr' || tot.mode !== 'tot') throw new Error('wrong mode');
+    expect(WOULD_YOU_RATHER.some(([a, b]) => a === wyr.a && b === wyr.b)).toBe(true);
+    expect(THIS_OR_THAT.some(([a, b]) => a === tot.a && b === tot.b)).toBe(true);
+    expect(rollToText({ mode: 'wyr', a: 'X', b: 'Y' })).toBe('Would you rather X, or Y?');
+    expect(rollToText({ mode: 'tot', a: 'X', b: 'Y' })).toBe('X or Y?');
+  });
+
+  it('rejects share tokens with empty or oversized text', () => {
+    expect(decodeRoll(encodeRoll({ mode: 'prompt', text: 'x'.repeat(301) }))).toBeNull();
+    expect(decodeRoll(encodeRoll({ mode: 'tot', a: '', b: 'Y' }))).toBeNull();
+    expect(decodeRoll('')).toBeNull();
+  });
+});
+
+describe('story-dice recent rolls', () => {
+  it('puts the newest roll first, drops duplicates and caps the list', () => {
+    const a: StoryRoll = { mode: 'tot', a: 'Cats', b: 'Dogs' };
+    const b: StoryRoll = { mode: 'tot', a: 'Rain', b: 'Snow' };
+    let history = pushHistory([], a);
+    history = pushHistory(history, b);
+    history = pushHistory(history, a);
+    expect(history.map(rollToText)).toEqual(['Cats or Dogs?', 'Rain or Snow?']);
+
+    let many: StoryRoll[] = [];
+    for (let i = 0; i < HISTORY_LIMIT + 5; i += 1)
+      many = pushHistory(many, { mode: 'prompt', text: `Prompt ${i}` });
+    expect(many).toHaveLength(HISTORY_LIMIT);
+    expect(rollToText(many[0]!)).toBe(`Prompt ${HISTORY_LIMIT + 4}`);
+  });
+});
+
+describe('story-dice prompt pack', () => {
+  it('builds distinct prompts from the local parts only', () => {
+    const pack = promptPack(5, mulberry32(42));
+    expect(pack).toHaveLength(5);
+    expect(new Set(pack).size).toBe(5);
+    for (const line of pack) {
+      expect(PROMPT_PARTS.opener.some((o) => line.startsWith(o))).toBe(true);
+      expect(PROMPT_PARTS.turn.some((t) => line.endsWith(t))).toBe(true);
+    }
+  });
+
+  it('is repeatable with a seed and clamps odd counts', () => {
+    expect(promptPack(5, mulberry32(9))).toEqual(promptPack(5, mulberry32(9)));
+    expect(promptPack(0, mulberry32(1))).toEqual([]);
+    expect(promptPack(Number.NaN, mulberry32(1))).toEqual([]);
+    expect(promptPack(10_000, mulberry32(1)).length).toBeLessThanOrEqual(PROMPT_COMBINATIONS);
+  });
+});
 
 describe('story-dice', () => {
   it('clamps dice count and round-trips encoded share tokens across all modes', () => {

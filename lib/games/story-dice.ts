@@ -234,6 +234,39 @@ export function rollToText(roll: StoryRoll): string {
   }
 }
 
+/** How many past rolls the Recent rolls list keeps (same as the original oriz-story-dice app). */
+export const HISTORY_LIMIT = 12;
+
+/** Adds a roll to the front of the history, drops an older identical roll and keeps at most `limit` items. */
+export function pushHistory(
+  history: readonly StoryRoll[],
+  roll: StoryRoll,
+  limit: number = HISTORY_LIMIT,
+): StoryRoll[] {
+  const text = rollToText(roll);
+  return [roll, ...history.filter((item) => rollToText(item) !== text)].slice(0, Math.max(0, limit));
+}
+
+/** Every distinct one-line prompt the parts can build. */
+export const PROMPT_COMBINATIONS =
+  PROMPT_PARTS.opener.length * PROMPT_PARTS.subject.length * PROMPT_PARTS.turn.length;
+
+/**
+ * A pack of distinct one-line writing prompts, built locally from PROMPT_PARTS (no AI call).
+ * Ported from the oriz-story-dice "Fresh prompt pack" box, made offline and kid-safe.
+ */
+export function promptPack(count: number, rng: Rng): string[] {
+  const want = Math.min(PROMPT_COMBINATIONS, Math.max(0, Math.floor(Number.isFinite(count) ? count : 0)));
+  const seen = new Set<string>();
+  let tries = 0;
+  while (seen.size < want && tries < want * 50) {
+    tries += 1;
+    const roll = rollStory('prompt', 1, rng);
+    if (roll.mode === 'prompt') seen.add(roll.text);
+  }
+  return [...seen];
+}
+
 type Wire =
   | { m: 'dice'; f: string[] }
   | { m: 'prompt'; t: string }

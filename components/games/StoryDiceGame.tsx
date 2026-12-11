@@ -15,6 +15,8 @@ import {
   encodeRoll,
   MAX_DICE,
   MIN_DICE,
+  promptPack,
+  pushHistory,
   rollStory,
   rollToText,
   STORY_DICE,
@@ -41,6 +43,8 @@ export function StoryDiceGame() {
   const [roll, setRoll] = useState<StoryRoll>(INITIAL);
   const [story, setStory] = useState('');
   const [message, setMessage] = useState('Tap Roll for a new set of story sparks.');
+  const [history, setHistory] = useState<StoryRoll[]>([]);
+  const [pack, setPack] = useState<string[]>([]);
   const client = useAiPlay(STORY_OPENING_FEATURE);
 
   useEffect(() => {
@@ -55,8 +59,10 @@ export function StoryDiceGame() {
   }, []);
 
   const doRoll = (nextMode = mode, count = dice) => {
+    const next = rollStory(nextMode, count, cryptoRng());
     setMode(nextMode);
-    setRoll(rollStory(nextMode, count, cryptoRng()));
+    setRoll(next);
+    setHistory((past) => pushHistory(past, next));
     setMessage('Rolled.');
   };
 
@@ -171,6 +177,40 @@ export function StoryDiceGame() {
         </div>
         <AiNotice />
       </GamePanel>
+
+      <GamePanel className="space-y-3">
+        <h2 className="text-lg font-semibold">Prompt pack</h2>
+        <p className="text-sm text-muted-foreground">
+          Five different writing prompts at once, made on your device.
+        </p>
+        <Button variant="outline" onClick={() => setPack(promptPack(5, cryptoRng()))}>
+          <DicesIcon aria-hidden="true" />
+          Make 5 prompts
+        </Button>
+        {pack.length > 0 && (
+          <ol className="list-decimal space-y-1 pl-5 text-sm" aria-label="Prompt pack">
+            {pack.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+        )}
+      </GamePanel>
+
+      {history.length > 0 && (
+        <GamePanel className="space-y-3">
+          <h2 className="text-lg font-semibold">Recent rolls</h2>
+          <ul className="space-y-1 text-sm" aria-label="Recent rolls">
+            {history.map((item) => {
+              const line = rollToText(item);
+              return (
+                <li key={line} className="rounded-md border bg-background px-3 py-2">
+                  {line}
+                </li>
+              );
+            })}
+          </ul>
+        </GamePanel>
+      )}
     </div>
   );
 }
