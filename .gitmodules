@@ -1,0 +1,3 @@
+[submodule "games"]
+	path = games
+	url = https://github.com/chirag127/oriz-games.git
