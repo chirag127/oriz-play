@@ -1,0 +1,69 @@
+---
+import '../styles/global.css'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro'
+
+interface Props {
+  title?: string
+  description?: string
+}
+const {
+  title = 'Story Dice — free story-idea generator, writing prompts, no signup',
+  description = 'Free story dice + writing-prompt generator: roll characters, settings & objects, spin one-line prompts, would-you-rather and this-or-that. AI-expandable, 100% in your browser, no upload, no signup.',
+} = Astro.props
+const ogImage = new URL('/screenshots/desktop.png', Astro.site).toString()
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'oriz Story Dice',
+    applicationCategory: 'EntertainmentApplication',
+    operatingSystem: 'Web',
+    url: 'https://play.oriz.in/',
+    description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    featureList: [
+      'Story dice roller',
+      'Writing-prompt generator',
+      'Would-you-rather generator',
+      'This-or-that picker',
+      'AI story-seed expansion',
+      'Shareable roll links',
+    ],
+    isAccessibleForFree: true,
+  },
+]
+const nav = [
+  { label: 'Play', href: '/#play' },
+  { label: 'Prompt pack', href: '/#pack' },
+  { label: 'About', href: '/#about' },
+]
+---
+<Base title={title} description={description} siteName="Oriz Play" siteUrl="https://play.oriz.in" jsonLd={jsonLd}>
+  <Fragment slot="head">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta property="og:image" content={ogImage} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline src="/registerSW.js"></script>
+  </Fragment>
+  <Header slot="header" name="Oriz Play" homeHref="/" badge="PLAY" section="Play" nav={nav} />
+  <Sidebar slot="sidebar" items={nav} label="Play sections" />
+  <slot />
+  <Footer
+    slot="footer"
+    name="Oriz Play"
+    blurb="Story dice, writing prompts, would-you-rather and this-or-that. Free, in your browser."
+    sectionTitle="Play"
+    links={nav}
+    more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-story-dice' }]}
+    credit="No signup, no upload."
+  />
+</Base>

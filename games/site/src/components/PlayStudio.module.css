@@ -1,0 +1,68 @@
+.dicePerspective {
+  perspective: 800px;
+}
+
+.die3d {
+  transform-style: preserve-3d;
+}
+
+.dieSettled {
+  animation: settle 0.35s ease-out both;
+}
+
+.dieRolling {
+  animation: tumble 0.62s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.cardOut {
+  animation: settle 0.3s ease-out both;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  border-top-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes tumble {
+  0% {
+    transform: rotateX(0) rotateY(0) rotateZ(0);
+  }
+  50% {
+    transform: rotateX(180deg) rotateY(140deg) rotateZ(90deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg);
+  }
+}
+
+@keyframes settle {
+  0% {
+    transform: scale(0.7) rotateZ(-12deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06) rotateZ(4deg);
+  }
+  100% {
+    transform: scale(1) rotateZ(0);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dieRolling,
+  .dieSettled,
+  .cardOut {
+    animation: none;
+  }
+}
