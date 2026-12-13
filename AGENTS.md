@@ -4,6 +4,15 @@ Free browser games, word puzzles, story dice and AI characters served at `oriz.i
 
 Read `okf/index.md` first. It links the architecture, commands and decisions.
 
+## Location
+
+- Repository `chirag127/oriz-play`, checked out at `C:/ws/repos/own/public/oriz-apps/apps/oriz-play`.
+- It is a Git submodule of the `oriz-apps` umbrella (`chirag127/oriz-apps`, folder `apps/oriz-play`).
+  Commit and push here first, then bump the pointer in `oriz-apps`.
+- The app is self-contained: kit packages are vendored in `vendor/*.tgz`, and no script or config
+  reads a sibling repo. To refresh a kit package, copy the new tarball from
+  `../../../oriz-kit/.tarballs/` (that is `C:/ws/repos/own/public/oriz-kit/.tarballs`) into `vendor/`.
+
 ## Stack
 
 - Next.js 16.5.1 App Router with `output: 'export'`, `basePath: '/play'`, `trailingSlash: true`.

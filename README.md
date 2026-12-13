@@ -13,6 +13,12 @@ Free browser games, word puzzles, story dice and AI characters for [oriz.in/play
 - All game logic, opponents, hints and high scores run locally in the browser (`localStorage` only).
 - AI features use `@chirag127/oz-ai` and `@chirag127/ai-settings` (strictly client-side, once-per-device consent), always skip Gemini on Play, and never display ads on AI screens.
 
+## Repository layout
+
+This repository is one app in the [oriz-apps](https://github.com/chirag127/oriz-apps) umbrella,
+where it is the submodule `apps/oriz-play`. It builds on its own: the shared Oriz kit packages are
+vendored as tarballs in `vendor/`.
+
 ## Development
 
 ```sh
