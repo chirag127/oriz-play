@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oriz.in/oriz.schema.json",
+  "name": "Play",
+  "path": "/play/",
+  "category": "play",
+  "description": "Free browser games, word puzzles, story dice and AI characters for [oriz.in/play/](https://oriz.in/play/).",
+  "status": "live",
+  "icon": "folder",
+  "items": [
+    {
+      "name": "games",
+      "path": "/play/games/",
+      "status": "live"
+    }
+  ]
+}
