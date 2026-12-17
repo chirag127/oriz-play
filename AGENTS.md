@@ -11,7 +11,7 @@ Read `okf/index.md` first. It links the architecture, commands and decisions.
   Commit and push here first, then bump the pointer in `oriz-apps`.
 - The app is self-contained: kit packages are vendored in `vendor/*.tgz`, and no script or config
   reads a sibling repo. To refresh a kit package, copy the new tarball from
-  `../../../oriz-kit/.tarballs/` (that is `C:/ws/repos/own/public/oriz-kit/.tarballs`) into `vendor/`.
+  `../../oriz-misc/subs/oriz-kit/.tarballs/` (that is `C:/ws/repos/own/public/oriz-site/subs/oriz-misc/subs/oriz-kit/.tarballs`) into `vendor/`.
 
 ## Stack
 

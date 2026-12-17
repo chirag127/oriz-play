@@ -14,7 +14,7 @@ generated:
 - Since 2026-12-11 the repo lives at `C:/ws/repos/own/public/oriz-apps/apps/oriz-play`, as the submodule
   `apps/oriz-play` of the `oriz-apps` umbrella. Before that it was `C:/ws/repos/own/public/oriz-play`.
 - No script, config or CI step reads a sibling repo, so the move changed no code.
-- Kit packages are vendored in `vendor/*.tgz`. New tarballs come from `../../../oriz-kit/.tarballs/`.
+- Kit packages are vendored in `vendor/*.tgz`. New tarballs come from `../../oriz-misc/subs/oriz-kit/.tarballs/`.
 
 ## Routing and assets
 
