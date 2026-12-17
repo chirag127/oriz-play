@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://play.oriz.in/sitemap-index.xml
