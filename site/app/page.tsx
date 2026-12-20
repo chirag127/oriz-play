@@ -1,7 +1,6 @@
+import { OrizCardGrid } from '@chirag127/oriz-shell/react';
 import { JsonLd } from '@chirag127/seo';
-import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
-import { PLAY_GROUPS, PLAY_TOOLS, playToolHref } from '@/lib/registry';
+import { PLAY_GROUPS, PLAY_TOOLS, playToolUrl } from '@/lib/registry';
 import { buildHomeJsonLd, playMetadata } from '@/lib/seo';
 
 export const metadata = playMetadata({
@@ -28,22 +27,15 @@ export default function HomePage() {
             {group.title}
           </h2>
           <p className="mb-4 text-sm text-muted-foreground">{group.blurb}</p>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {PLAY_TOOLS.filter((tool) => tool.group === group.id).map((tool) => (
-              <li key={tool.slug}>
-                <Link
-                  href={playToolHref(tool.slug)}
-                  className="flex h-full flex-col gap-2 rounded-xl border bg-card p-4 shadow-xs transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-muted"
-                >
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="font-semibold">{tool.name}</span>
-                    <Badge>{tool.badge}</Badge>
-                  </span>
-                  <span className="text-sm text-muted-foreground">{tool.tagline}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <OrizCardGrid
+            items={PLAY_TOOLS.filter((tool) => tool.group === group.id).map((tool) => ({
+              title: tool.name,
+              href: playToolUrl(tool.slug),
+              description: tool.tagline,
+              badge: tool.badge,
+              arrow: true,
+            }))}
+          />
         </section>
       ))}
     </>

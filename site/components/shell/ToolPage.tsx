@@ -1,11 +1,11 @@
 // Server component around every game: breadcrumbs, heading, the game, how-to steps, visible FAQ (matching the
 // FAQPage JSON-LD), related games and an ad slot. AI screens never get an ad slot.
 import { AdSlot } from '@chirag127/ads';
+import { OrizCardGrid } from '@chirag127/oriz-shell/react';
 import { JsonLd } from '@chirag127/seo';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Badge } from '@/components/ui/badge';
-import { getPlayTool, PLAY_TOOLS, playToolHref } from '@/lib/registry';
+import { getPlayTool, PLAY_TOOLS, playToolHref, playToolUrl } from '@/lib/registry';
 import { buildGameJsonLd } from '@/lib/seo';
 import { Breadcrumbs } from './Breadcrumbs';
 
@@ -71,22 +71,22 @@ export function ToolPage({ slug, children }: { readonly slug: string; readonly c
       </section>
 
       {related.length > 0 && (
-        <nav className="mt-8" aria-label="More games">
-          <h2 className="mb-3 text-xl font-semibold">More to play</h2>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {related.map((t) => (
-              <li key={t.slug}>
-                <Link
-                  href={playToolHref(t.slug)}
-                  className="block rounded-lg border p-3 transition-colors hover:bg-muted"
-                >
-                  <span className="font-medium">{t.name}</span>
-                  <span className="block text-sm text-muted-foreground">{t.tagline}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <section className="mt-8" aria-labelledby="more-to-play">
+          <h2 id="more-to-play" className="mb-3 text-xl font-semibold">
+            More to play
+          </h2>
+          <OrizCardGrid
+            cols={2}
+            label="More games"
+            items={related.map((t) => ({
+              title: t.name,
+              href: playToolUrl(t.slug),
+              description: t.tagline,
+              badge: t.badge,
+              arrow: true,
+            }))}
+          />
+        </section>
       )}
 
       {!tool.aiRuntime && <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT ?? ''} />}

@@ -446,8 +446,16 @@ export const PLAY_TOOLS: readonly PlayTool[] = [
   },
 ];
 
+/** Path for next/link (Next adds the /play basePath). */
 export function playToolHref(slug: string): string {
   return `/${slug}/`;
+}
+
+/** Full path with the /play basePath, for plain <a> links such as the oriz-shell header, sidebar and cards. */
+export const PLAY_BASE = '/play';
+
+export function playToolUrl(slug: string): string {
+  return `${PLAY_BASE}/${slug}/`;
 }
 
 export function getPlayTool(slug: string): PlayTool {

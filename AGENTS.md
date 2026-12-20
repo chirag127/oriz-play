@@ -17,7 +17,7 @@ Read `okf/index.md` first. It links the architecture, commands and decisions.
 
 - Next.js 16.5.1 App Router with `output: 'export'`, `basePath: '/play'`, `trailingSlash: true`.
 - Webpack build (`next build --webpack`), React 19, Tailwind 4, shadcn/ui on Base UI (`@base-ui/react`), Lucide icons.
-- Shared shell, SEO, ads and client-side AI packages vendored from `oriz-kit` under `vendor/*.tgz` (`@chirag127/layout`, `@chirag127/seo`, `@chirag127/ads`, `@chirag127/oz-ai`, `@chirag127/ai-settings`).
+- Shared shell, SEO, ads and client-side AI packages vendored from `oriz-kit` under `vendor/*.tgz` (`@chirag127/oriz-shell`, `@chirag127/seo`, `@chirag127/ads`, `@chirag127/oz-ai`, `@chirag127/ai-settings`).
 - TypeScript strict, Biome, Vitest, Playwright + `@axe-core/playwright`.
 - Static-only Cloudflare Worker (`wrangler.jsonc`, `assets.base_path: "/play"`, no `main` script, `not_found_handling: "404-page"`).
 

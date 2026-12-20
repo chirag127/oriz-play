@@ -1,5 +1,5 @@
 import { AdsProvider } from '@chirag127/ads';
-import { themeInitScript } from '@chirag127/layout';
+import { shellClasses, themeInitScript } from '@chirag127/oriz-shell/react';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SiteShell } from '@/components/shell/SiteShell';
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: tiny theme init script prevents a flash */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-svh antialiased">
+      <body className={shellClasses.frame.body}>
         {/* Auto ads stay off: they would place ads on AI screens, which Play never allows. */}
         <AdsProvider
           enabled={process.env.NEXT_PUBLIC_ADS_ENABLED}

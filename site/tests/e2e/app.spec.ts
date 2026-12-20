@@ -68,6 +68,53 @@ for (const route of ALL_ROUTES) {
   });
 }
 
+for (const route of ['/play/', '/play/sudoku/'] as const) {
+  test(`shell: ${route} uses the kit header, sidebar, cards and footer`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(route);
+    const header = page.locator('header[data-oriz-header]');
+    await expect(header).toHaveCount(1);
+    expect(await header.innerHTML()).not.toContain('rounded-full');
+    await expect(header.locator('[data-oriz-logo]')).toHaveText('O');
+    await expect(header.getByRole('button', { name: 'Search' })).toBeVisible();
+    for (const old of ['Blog', 'Data', 'Cards', 'Help']) {
+      await expect(header.getByRole('link', { name: old, exact: true })).toHaveCount(0);
+    }
+    const sidebar = page.getByRole('navigation', { name: 'Games', exact: true });
+    await expect(sidebar).toBeVisible();
+    for (const group of ['Word & Quiz', 'Board & Puzzles', 'Story & AI']) {
+      await expect(sidebar.locator('[data-oriz-sidebar-heading]', { hasText: group })).toHaveCount(1);
+    }
+    await expect(sidebar.getByRole('link', { name: 'Sudoku', exact: true })).toHaveAttribute(
+      'href',
+      '/play/sudoku/',
+    );
+    await expect(page.getByRole('button', { name: /collapse|fold|toggle sidebar/i })).toHaveCount(0);
+    const footer = page.locator('footer').last();
+    await expect(footer).toContainText('AGPL-3.0-or-later');
+    await expect(footer.getByRole('link', { name: 'Cookies', exact: true })).toHaveCount(1);
+    const visible = await page.locator('header[data-oriz-header], main, footer').allTextContents();
+    expect(visible.join(' ')).not.toMatch(/\bMIT\b/);
+  });
+}
+
+test('shell: home game cards are kit link cards with a badge', async ({ page }) => {
+  await page.goto('/play/');
+  const cards = page.locator('main a:has([data-oriz-card-badge])');
+  await expect(cards).toHaveCount(TOOL_SLUGS.length);
+  await expect(page.locator('a[href="/play/sudoku/"] [data-oriz-card-badge]').first()).toHaveText('Logic');
+});
+
+test('shell: current game is marked in the sidebar', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/play/sudoku/');
+  const sidebar = page.getByRole('navigation', { name: 'Games', exact: true });
+  await expect(sidebar.getByRole('link', { name: 'Sudoku', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+});
+
 test('smoke: unknown route renders 404 cleanly', async ({ page }) => {
   const errors = trackErrors(page);
   const response = await page.goto('/play/does-not-exist/');

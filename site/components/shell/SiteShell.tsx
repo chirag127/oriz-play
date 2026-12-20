@@ -1,55 +1,70 @@
-// Server component: builds the sidebar from lib/registry.ts at build time. The header, sidebar, drawer and
-// footer come from @chirag127/layout (oriz-kit). Nothing in the shell is sticky.
-import type { NavGroup, SiteNav } from '@chirag127/layout';
+// Server component: builds the header, sidebar and footer props from lib/registry.ts at build time. The parts come
+// from @chirag127/oriz-shell (oriz-kit), the same shell as every Oriz site. Nothing in the shell is sticky.
+// The kit renders plain <a> links, so every href here carries the /play basePath.
+import type { FooterProps, NavItem, PaletteItem, SidebarProps } from '@chirag127/oriz-shell/react';
 import type { ReactNode } from 'react';
-import { PLAY_GROUPS, PLAY_TOOLS, playToolHref } from '@/lib/registry';
+import { PLAY_BASE, PLAY_GROUPS, PLAY_TOOLS, playToolUrl } from '@/lib/registry';
 import { PlayShell } from './PlayShell';
 
-const groups: NavGroup[] = PLAY_GROUPS.map((group) => ({
-  title: group.title,
-  defaultOpen: true,
-  items: PLAY_TOOLS.filter((tool) => tool.group === group.id).map((tool) => ({
-    title: tool.shortName,
-    href: playToolHref(tool.slug),
-  })),
-}));
+const HOME = `${PLAY_BASE}/`;
+const PRIVACY = `${PLAY_BASE}/privacy/`;
 
-const NAV: SiteNav = {
-  label: 'Games and story tools',
-  items: [{ title: 'All games', href: '/' }],
-  groups,
-  bottomItems: [{ title: 'Privacy', href: '/privacy/' }],
+const FEATURED: readonly NavItem[] = ['daily-word', 'sudoku', 'story-dice', 'characters'].map((slug) => {
+  const tool = PLAY_TOOLS.find((t) => t.slug === slug);
+  if (!tool) throw new Error(`Unknown play tool: ${slug}`);
+  return { label: tool.shortName, href: playToolUrl(tool.slug) };
+});
+
+const SIDEBAR: SidebarProps = {
+  label: 'Games',
+  items: [{ label: 'All games', href: HOME }],
+  groups: [
+    ...PLAY_GROUPS.map((group) => ({
+      label: group.title,
+      items: PLAY_TOOLS.filter((tool) => tool.group === group.id).map((tool) => ({
+        label: tool.shortName,
+        href: playToolUrl(tool.slug),
+      })),
+    })),
+    { label: 'About', items: [{ label: 'Privacy', href: PRIVACY }] },
+  ],
+};
+
+const SEARCH_ITEMS: readonly PaletteItem[] = [
+  {
+    label: 'AI settings',
+    href: '/settings/ai/',
+    group: 'Oriz',
+    hint: 'Pick the AI service for Story Dice and AI Characters',
+  },
+  { label: 'All Oriz tools', href: '/tools/', group: 'Oriz' },
+  { label: 'Guides', href: '/blog/', group: 'Oriz' },
+];
+
+const FOOTER: FooterProps = {
+  name: 'Oriz Play',
+  blurb: 'Free browser games and story tools. Game logic runs on your device; nothing to install.',
+  sectionTitle: 'Play',
+  links: FEATURED,
+  more: [
+    { label: 'Privacy', href: PRIVACY },
+    { label: 'Settings', href: '/settings/' },
+    { label: 'Source code', href: 'https://github.com/chirag127/oriz-play' },
+  ],
+  sourceHref: 'https://github.com/chirag127/oriz-play',
 };
 
 export function SiteShell({ children }: { readonly children: ReactNode }) {
-  const year = new Date().getFullYear();
   return (
     <PlayShell
-      nav={NAV}
-      footer={{
-        brandName: 'Oriz Play',
-        tagline: 'Free browser games and story tools. Game logic runs on your device; nothing to install.',
-        columns: [
-          {
-            title: 'Play',
-            items: [
-              { title: 'Daily Word', href: '/daily-word/' },
-              { title: 'Sudoku', href: '/sudoku/' },
-              { title: 'Story Dice', href: '/story-dice/' },
-              { title: 'AI Characters', href: '/characters/' },
-            ],
-          },
-          {
-            title: 'More',
-            items: [
-              { title: 'Privacy', href: '/privacy/' },
-              { title: 'Oriz home', href: 'https://oriz.in/' },
-              { title: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-play' },
-            ],
-          },
-        ],
-        bottom: `© ${year} Oriz by Chirag Singhal. MIT licensed.`,
+      header={{
+        name: 'Oriz Play',
+        homeHref: HOME,
+        nav: [{ label: 'All games', href: HOME }, ...FEATURED],
+        searchItems: SEARCH_ITEMS,
       }}
+      sidebar={SIDEBAR}
+      footer={FOOTER}
     >
       {children}
     </PlayShell>
