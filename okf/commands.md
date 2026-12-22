@@ -1,10 +1,9 @@
 ---
 type: Runbook
-description: Commands for checking, building, testing and deploying oriz-play.
+title: "Commands"
+description: "Commands for checking, building, testing and deploying oriz-play."
 tags: [commands, ci, testing, deploy]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Commands

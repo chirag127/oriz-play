@@ -1,10 +1,9 @@
 ---
 type: Architecture
-description: How oriz-play is structured, built as a Next.js 16 static export under /play, and deployed as a static-only Cloudflare Worker.
+title: "Architecture"
+description: "How oriz-play is structured, built as a Next.js 16 static export under /play, and deployed as a static-only Cloudflare Worker."
 tags: [architecture, nextjs, cloudflare, games, ai]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Architecture

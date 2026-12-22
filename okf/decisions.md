@@ -1,10 +1,9 @@
 ---
-type: Decision
-description: Key product and engineering decisions for oriz-play from grill rounds 20 and 21.
+type: Policy
+title: "Decisions"
+description: "Key product and engineering decisions for oriz-play from grill rounds 20 and 21."
 tags: [decisions, ai, privacy, hosting]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Decisions
