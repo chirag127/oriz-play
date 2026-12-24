@@ -14,19 +14,19 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={buildHomeJsonLd()} />
-      <header className="mb-8 space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Oriz Play</h1>
-        <p className="text-muted-foreground">
+      <header className="mb-8 min-w-0 space-y-3">
+        <h1 className="break-words text-2xl font-bold tracking-tight text-balance sm:text-3xl">Oriz Play</h1>
+        <p className="oriz-reading max-w-3xl text-muted-foreground">
           Free games and story tools that run in your browser. No sign-in. The computer opponents and hints
           use classic game rules on your device.
         </p>
       </header>
       {PLAY_GROUPS.map((group) => (
         <section key={group.id} className="mb-10" aria-labelledby={`group-${group.id}`}>
-          <h2 id={`group-${group.id}`} className="text-xl font-semibold">
+          <h2 id={`group-${group.id}`} className="break-words text-xl font-semibold text-balance">
             {group.title}
           </h2>
-          <p className="mb-4 text-sm text-muted-foreground">{group.blurb}</p>
+          <p className="oriz-reading mb-4 max-w-3xl text-muted-foreground">{group.blurb}</p>
           <OrizCardGrid
             items={PLAY_TOOLS.filter((tool) => tool.group === group.id).map((tool) => ({
               title: tool.name,

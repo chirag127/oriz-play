@@ -12,14 +12,17 @@ export function Breadcrumbs({ items }: { readonly items: readonly Crumb[] }) {
     <nav aria-label="Breadcrumb" className="mb-4">
       <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
         {items.map((item, index) => (
-          <li key={item.href} className="inline-flex items-center gap-1.5">
-            {index > 0 && <ChevronRightIcon className="size-3.5" aria-hidden="true" />}
+          <li key={item.href} className="inline-flex min-w-0 max-w-full items-center gap-1.5">
+            {index > 0 && <ChevronRightIcon className="size-3.5 shrink-0" aria-hidden="true" />}
             {index === items.length - 1 ? (
-              <span aria-current="page" className="font-medium text-foreground">
+              <span aria-current="page" className="min-w-0 break-words font-medium text-foreground">
                 {item.label}
               </span>
             ) : (
-              <Link href={item.href} className="hover:text-foreground hover:underline">
+              <Link
+                href={item.href}
+                className="min-w-0 break-words rounded-sm hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
                 {item.label}
               </Link>
             )}

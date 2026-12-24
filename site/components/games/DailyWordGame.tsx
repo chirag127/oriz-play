@@ -224,10 +224,10 @@ export function DailyWordGame() {
         })}
       </ol>
 
-      <fieldset className="mx-auto max-w-lg space-y-1.5">
+      <fieldset className="mx-auto w-full min-w-0 max-w-lg space-y-1.5">
         <legend className="sr-only">On-screen keyboard</legend>
         {KEY_ROWS.map((row) => (
-          <div key={row.join('-')} className="flex justify-center gap-1">
+          <div key={row.join('-')} className="flex min-w-0 flex-wrap justify-center gap-0.5 sm:gap-1">
             {row.map((key) => {
               const st = key.length === 1 ? keyMap[key] : undefined;
               const wide = key === 'ENTER' || key === 'BACK';
@@ -240,7 +240,9 @@ export function DailyWordGame() {
                   aria-label={key === 'BACK' ? 'Delete letter' : key === 'ENTER' ? 'Enter guess' : key}
                   className={cn(
                     'h-11 rounded-md border text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50',
-                    wide ? 'px-2.5 sm:px-3.5' : 'min-w-7 flex-1 sm:min-w-9',
+                    wide
+                      ? 'order-last min-w-12 basis-[calc(50%-0.125rem)] px-1.5 sm:order-none sm:basis-auto sm:px-3.5'
+                      : 'min-w-6 flex-1 sm:min-w-9',
                     st
                       ? KEY_STYLE[st]
                       : 'border-border bg-secondary text-secondary-foreground hover:bg-muted',

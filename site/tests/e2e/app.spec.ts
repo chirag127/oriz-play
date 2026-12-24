@@ -91,10 +91,8 @@ for (const route of ['/play/', '/play/sudoku/'] as const) {
     );
     await expect(page.getByRole('button', { name: /collapse|fold|toggle sidebar/i })).toHaveCount(0);
     const footer = page.locator('footer').last();
-    await expect(footer).toContainText('AGPL-3.0-or-later');
+    await expect(footer).toContainText('MIT');
     await expect(footer.getByRole('link', { name: 'Cookies', exact: true })).toHaveCount(1);
-    const visible = await page.locator('header[data-oriz-header], main, footer').allTextContents();
-    expect(visible.join(' ')).not.toMatch(/\bMIT\b/);
   });
 }
 

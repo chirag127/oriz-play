@@ -29,12 +29,14 @@ export function ToolPage({ slug, children }: { readonly slug: string; readonly c
           { label: tool.name, href: playToolHref(tool.slug) },
         ]}
       />
-      <header className="mb-6 space-y-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-3xl font-bold tracking-tight">{tool.name}</h1>
+      <header className="mb-6 min-w-0 space-y-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <h1 className="min-w-0 break-words text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+            {tool.name}
+          </h1>
           <Badge>{tool.badge}</Badge>
         </div>
-        <p className="text-muted-foreground">{tool.tagline}</p>
+        <p className="oriz-reading max-w-3xl text-muted-foreground">{tool.tagline}</p>
         <p className="text-sm text-muted-foreground">
           {tool.aiRuntime
             ? 'The game parts run on your device. AI features send only what you type, and only after you allow it.'
@@ -44,7 +46,7 @@ export function ToolPage({ slug, children }: { readonly slug: string; readonly c
 
       {children}
 
-      <section className="mt-10 space-y-3" aria-labelledby="how-to">
+      <section className="oriz-reading mt-10 max-w-3xl space-y-3" aria-labelledby="how-to">
         <h2 id="how-to" className="text-xl font-semibold">
           How to play
         </h2>
@@ -58,13 +60,15 @@ export function ToolPage({ slug, children }: { readonly slug: string; readonly c
         </ol>
       </section>
 
-      <section className="mt-8 space-y-3" aria-labelledby="faq">
+      <section className="oriz-reading mt-8 max-w-3xl space-y-3" aria-labelledby="faq">
         <h2 id="faq" className="text-xl font-semibold">
           Questions
         </h2>
         {tool.faqs.map((faq) => (
           <details key={faq.question} className="rounded-lg border p-3">
-            <summary className="cursor-pointer font-medium">{faq.question}</summary>
+            <summary className="cursor-pointer rounded-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+              {faq.question}
+            </summary>
             <p className="mt-2 text-muted-foreground">{faq.answer}</p>
           </details>
         ))}

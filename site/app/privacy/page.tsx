@@ -10,7 +10,7 @@ export const metadata = playMetadata({
 
 export default function PrivacyPage() {
   return (
-    <article className="max-w-3xl space-y-4">
+    <article className="oriz-reading min-w-0 max-w-3xl space-y-4">
       <Breadcrumbs
         items={[
           { label: 'Play', href: '/' },

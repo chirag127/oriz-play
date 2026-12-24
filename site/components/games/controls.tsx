@@ -43,7 +43,7 @@ export function Segmented<T extends string>({
 
 export function Stat({ label, value }: { readonly label: string; readonly value: ReactNode }) {
   return (
-    <div className="rounded-lg border bg-card px-3 py-2 text-center">
+    <div className="min-w-0 break-words rounded-lg border bg-card px-3 py-2 text-center">
       <div className="text-xs text-muted-foreground">{label}</div>
       <div className="text-lg font-semibold tabular-nums">{value}</div>
     </div>
@@ -73,6 +73,8 @@ export function GamePanel({
   readonly className?: string;
 }) {
   return (
-    <section className={cn('rounded-xl border bg-card p-4 shadow-xs sm:p-6', className)}>{children}</section>
+    <section className={cn('min-w-0 rounded-xl border bg-card p-4 shadow-xs sm:p-6', className)}>
+      {children}
+    </section>
   );
 }
