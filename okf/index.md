@@ -11,6 +11,6 @@ This checkout is `subs/oriz-play` in [oriz-site](../../../okf/index.md). Its chi
 
 This retained site's `site/package.json` still uses Next.js: `pnpm build` runs `next build --webpack` and `scripts/postbuild.ts`. Run `pnpm install`, `pnpm typecheck`, `pnpm test`, and `pnpm preview` in `site/`; do not mistake this legacy implementation for the umbrella's current Astro direction.
 
-- [Architecture](architecture.md): location in the umbrella, static export, `basePath`, vendored kit packages, game modules and AI policy.
-- [Commands](commands.md): install, check, build, budget, e2e and deploy commands.
-- [Decisions](decisions.md): deterministic game logic, kid-safe AI policy and static Worker hosting.
+* [Architecture](architecture.md) - How oriz-play is structured, built as a Next.js 16 static export under /play, and deployed as a static-only Cloudflare Worker.
+* [Commands](commands.md) - Commands for checking, building, testing and deploying oriz-play.
+* [Decisions](decisions.md) - Key product and engineering decisions for oriz-play from grill rounds 20 and 21.
