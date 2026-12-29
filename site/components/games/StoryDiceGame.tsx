@@ -1,12 +1,10 @@
 'use client';
 
-import { AiAssist } from '@chirag127/ai-settings';
-import { AiNotice } from '@chirag127/oz-ai/react';
+import { AiAssist } from '@chirag127/oriz-ai-settings';
+import { AiNotice } from '@chirag127/oriz-ai/react';
 import { CopyIcon, DicesIcon, Share2Icon } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import { Button, Label, Textarea } from '@chirag127/oriz-ui';
 import { STORY_OPENING_FEATURE, STORY_SYSTEM_PROMPT } from '@/lib/ai';
 import { cryptoRng, mulberry32 } from '@/lib/games/random';
 import {
@@ -129,18 +127,18 @@ export function StoryDiceGame() {
         <Status>{message}</Status>
 
         <div className="flex flex-wrap gap-2">
-          <Button onClick={() => doRoll()}>
+          <Button type="button" onClick={() => doRoll()}>
             <DicesIcon aria-hidden="true" />
             Roll
           </Button>
-          <Button
+          <Button type="button"
             variant="outline"
             onClick={async () => setMessage((await copyText(rollToText(roll))) ? 'Copied.' : 'Copy failed.')}
           >
             <CopyIcon aria-hidden="true" />
             Copy
           </Button>
-          <Button variant="outline" onClick={share}>
+          <Button type="button" variant="outline" onClick={share}>
             <Share2Icon aria-hidden="true" />
             Share link
           </Button>
@@ -183,7 +181,7 @@ export function StoryDiceGame() {
         <p className="text-sm text-muted-foreground">
           Five different writing prompts at once, made on your device.
         </p>
-        <Button variant="outline" onClick={() => setPack(promptPack(5, cryptoRng()))}>
+        <Button type="button" variant="outline" onClick={() => setPack(promptPack(5, cryptoRng()))}>
           <DicesIcon aria-hidden="true" />
           Make 5 prompts
         </Button>

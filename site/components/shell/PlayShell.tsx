@@ -1,11 +1,11 @@
 'use client';
 
 import {
-  type FooterProps,
+  type OrizFooterProps,
   type OrizHeaderProps,
   OrizPageFrame,
   type SidebarProps,
-} from '@chirag127/oriz-shell/react';
+} from '@chirag127/oriz-react';
 import { usePathname } from 'next/navigation';
 import { type ReactNode, useEffect } from 'react';
 import { PLAY_BASE } from '@/lib/registry';
@@ -14,11 +14,11 @@ import { usePlayStore } from '@/lib/store';
 interface PlayShellProps {
   readonly header: OrizHeaderProps;
   readonly sidebar: SidebarProps;
-  readonly footer: FooterProps;
+  readonly footer: OrizFooterProps;
   readonly children: ReactNode;
 }
 
-/** Client wrapper around the oriz-shell page frame. usePathname() has no basePath, so /play is added back. */
+/** Client wrapper around the Oriz page frame. usePathname() has no basePath, so /play is added back. */
 export function PlayShell({ header, sidebar, footer, children }: PlayShellProps) {
   const pathname = usePathname() ?? '/';
   useEffect(() => {

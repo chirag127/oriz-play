@@ -1,4 +1,4 @@
-// SEO configuration and helpers backed by @chirag127/seo.
+// SEO configuration and helpers backed by @chirag127/oriz-seo.
 import {
   type BreadcrumbItem,
   breadcrumbListJsonLd,
@@ -12,7 +12,7 @@ import {
   type SiteConfig,
   webApplicationJsonLd,
   webSiteJsonLd,
-} from '@chirag127/seo';
+} from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 
 export const PLAY_SITE: SiteConfig = {

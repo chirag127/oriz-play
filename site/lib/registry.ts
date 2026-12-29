@@ -1,6 +1,6 @@
 // Central registry for all Oriz Play games and story tools.
 // Drives the sidebar, home cards, sitemap, llms.txt and per-tool SEO JSON-LD.
-import type { FaqItem, HowToStepInput } from '@chirag127/seo';
+import type { FaqItem, HowToStepInput } from '@chirag127/oriz-seo';
 
 export type PlayGroupId = 'word-quiz' | 'board-puzzles' | 'story-ai';
 
@@ -17,7 +17,7 @@ export interface PlayTool {
   readonly group: PlayGroupId;
   readonly tagline: string;
   readonly description: string;
-  /** True only for tools that call runtime AI (@chirag127/oz-ai). Ads are never shown on AI screens. */
+  /** True only for tools that call runtime AI (@chirag127/oriz-ai). Ads are never shown on AI screens. */
   readonly aiRuntime: boolean;
   readonly badge: string;
   readonly steps: readonly HowToStepInput[];

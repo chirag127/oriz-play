@@ -1,5 +1,5 @@
-import { OrizCardGrid } from '@chirag127/oriz-shell/react';
-import { JsonLd } from '@chirag127/seo';
+import { OrizCardGrid } from '@chirag127/oriz-react';
+import { JsonLd } from '@chirag127/oriz-seo';
 import { PLAY_GROUPS, PLAY_TOOLS, playToolUrl } from '@/lib/registry';
 import { buildHomeJsonLd, playMetadata } from '@/lib/seo';
 

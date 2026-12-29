@@ -2,13 +2,11 @@
 
 import { RotateCcwIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import { Button, Label, Textarea } from '@chirag127/oriz-ui';
 import { cryptoRng } from '@/lib/games/random';
 import { charStatuses, computeStats, pickPassage, type TypingPassage } from '@/lib/games/typing-test';
 import { usePlayStore } from '@/lib/store';
-import { cn } from '@/lib/utils';
+import { cn } from '@chirag127/oriz-ui/lib/utils';
 import { GamePanel, Stat, Status } from './controls';
 
 export function TypingTestGame() {
@@ -58,11 +56,11 @@ export function TypingTestGame() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-sm font-medium text-muted-foreground">Passage: {passage.title}</div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => reset(passage)}>
+          <Button type="button" variant="outline" size="sm" onClick={() => reset(passage)}>
             <RotateCcwIcon aria-hidden="true" />
             Restart
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => reset(pickPassage(cryptoRng(), passage.id))}>
+          <Button type="button" variant="secondary" size="sm" onClick={() => reset(pickPassage(cryptoRng(), passage.id))}>
             Next passage
           </Button>
         </div>

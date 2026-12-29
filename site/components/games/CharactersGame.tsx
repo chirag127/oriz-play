@@ -1,14 +1,11 @@
 'use client';
 
-import { AiConsentDialog, useAiConsent } from '@chirag127/ai-settings';
-import type { AiClient } from '@chirag127/oz-ai';
-import { AiNotice, useChat } from '@chirag127/oz-ai/react';
+import { AiConsentDialog, useAiConsent } from '@chirag127/oriz-ai-settings';
+import type { AiClient } from '@chirag127/oriz-ai';
+import { AiNotice, useChat } from '@chirag127/oriz-ai/react';
 import { DownloadIcon, PlusIcon, SendIcon, Share2Icon, SquareIcon, Trash2Icon } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label, NativeSelect } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import { Button, Input, Label, NativeSelect, Textarea } from '@chirag127/oriz-ui';
 import { CHARACTER_CHAT_FEATURE } from '@/lib/ai';
 import {
   ACCENTS,
@@ -26,7 +23,7 @@ import {
   validateCharacter,
 } from '@/lib/games/persona';
 import { usePlayStore } from '@/lib/store';
-import { cn } from '@/lib/utils';
+import { cn } from '@chirag127/oriz-ui/lib/utils';
 import { GamePanel, Status } from './controls';
 import { useAiPlay } from './useAiPlay';
 
@@ -154,7 +151,7 @@ function Editor({
       )}
       <div className="flex gap-2">
         <Button type="submit">Save character</Button>
-        <Button variant="outline" onClick={onCancel}>
+        <Button type="button" variant="outline" onClick={onCancel}>
           Cancel
         </Button>
       </div>
@@ -236,7 +233,7 @@ function Chat({ character, client }: { readonly character: Character; readonly c
           maxLength={1000}
         />
         {busy ? (
-          <Button variant="outline" onClick={stop} aria-label="Stop reply">
+          <Button type="button" variant="outline" onClick={stop} aria-label="Stop reply">
             <SquareIcon aria-hidden="true" />
           </Button>
         ) : (
@@ -246,7 +243,7 @@ function Chat({ character, client }: { readonly character: Character; readonly c
         )}
       </form>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" onClick={exportChat} disabled={visible.length === 0}>
+        <Button type="button" variant="outline" size="sm" onClick={exportChat} disabled={visible.length === 0}>
           <DownloadIcon aria-hidden="true" />
           Export chat (.md)
         </Button>
@@ -317,7 +314,7 @@ export function CharactersGame() {
       <GamePanel className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">Characters</h2>
-          <Button size="sm" onClick={() => setEditing(emptyCharacter())}>
+          <Button type="button" size="sm" onClick={() => setEditing(emptyCharacter())}>
             <PlusIcon aria-hidden="true" />
             New character
           </Button>
@@ -372,11 +369,11 @@ export function CharactersGame() {
               <span aria-hidden="true">{active.glyph} </span>Chat with {active.name}
             </h2>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" onClick={share}>
+              <Button type="button" variant="outline" size="sm" onClick={share}>
                 <Share2Icon aria-hidden="true" />
                 Share card
               </Button>
-              <Button
+              <Button type="button"
                 variant="outline"
                 size="sm"
                 onClick={() =>
@@ -388,12 +385,12 @@ export function CharactersGame() {
                 {isCustom ? 'Edit' : 'Copy and edit'}
               </Button>
               {shared?.id === active.id && !isCustom && (
-                <Button size="sm" onClick={() => saveCharacter(active)}>
+                <Button type="button" size="sm" onClick={() => saveCharacter(active)}>
                   Save
                 </Button>
               )}
               {isCustom && (
-                <Button variant="destructive" size="sm" onClick={() => deleteCharacter(active.id)}>
+                <Button type="button" variant="destructive" size="sm" onClick={() => deleteCharacter(active.id)}>
                   <Trash2Icon aria-hidden="true" />
                   Delete
                 </Button>

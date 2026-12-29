@@ -2,7 +2,7 @@
 
 import { LightbulbIcon, RotateCcwIcon } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@chirag127/oriz-ui';
 import {
   dailyWord,
   evaluateGuess,
@@ -16,7 +16,7 @@ import {
 } from '@/lib/games/daily-word';
 import { cryptoRng, dayKey } from '@/lib/games/random';
 import { usePlayStore } from '@/lib/store';
-import { cn } from '@/lib/utils';
+import { cn } from '@chirag127/oriz-ui/lib/utils';
 import { GamePanel, Segmented, Stat, Status } from './controls';
 
 type PlayMode = 'daily' | 'practice';
@@ -159,12 +159,12 @@ export function DailyWordGame() {
           onChange={startMode}
         />
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={showHint} disabled={finished}>
+          <Button type="button" variant="outline" size="sm" onClick={showHint} disabled={finished}>
             <LightbulbIcon aria-hidden="true" />
             Hint
           </Button>
           {mode === 'practice' && (
-            <Button variant="outline" size="sm" onClick={() => startMode('practice')}>
+            <Button type="button" variant="outline" size="sm" onClick={() => startMode('practice')}>
               <RotateCcwIcon aria-hidden="true" />
               New word
             </Button>

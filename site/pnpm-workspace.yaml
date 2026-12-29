@@ -18,10 +18,13 @@ minimumReleaseAgeExclude:
   - workerd@1.20261208.1
   - wrangler@4.173.0
 overrides:
-  "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-3.0.0.tgz"
-# The kit lists astro as a required peer, but this Next.js site uses only its React parts.
-packageExtensions:
-  "@chirag127/oriz-shell":
-    peerDependenciesMeta:
-      astro:
-        optional: true
+  "@chirag127/oriz-ai": "file:./vendor/chirag127-oriz-ai-4.1.0.tgz"
+  "@chirag127/oriz-react": "file:./vendor/chirag127-oriz-react-0.1.0.tgz"
+  "@chirag127/oriz-theme": "file:./vendor/chirag127-oriz-theme-0.1.0.tgz"
+  "@chirag127/oriz-core": "file:./vendor/chirag127-oriz-core-0.1.0.tgz"
+  "@chirag127/oriz-browser": "file:./vendor/chirag127-oriz-browser-0.1.0.tgz"
+  "@chirag127/oriz-search": "file:./vendor/chirag127-oriz-search-0.1.0.tgz"
+  "@chirag127/oriz-ui": "file:./vendor/chirag127-oriz-ui-0.1.0.tgz"
+  "@chirag127/oriz-ai-settings": "file:./vendor/chirag127-oriz-ai-settings-0.3.0.tgz"
+  "@chirag127/oriz-ads": "file:./vendor/chirag127-oriz-ads-0.2.0.tgz"
+  "@chirag127/oriz-seo": "file:./vendor/chirag127-oriz-seo-0.2.0.tgz"

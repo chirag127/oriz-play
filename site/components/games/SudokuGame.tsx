@@ -2,7 +2,7 @@
 
 import { EraserIcon, LightbulbIcon, PencilIcon, RotateCcwIcon } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@chirag127/oriz-ui';
 import { cryptoRng, mulberry32 } from '@/lib/games/random';
 import {
   boxOf,
@@ -14,7 +14,7 @@ import {
   isSolved,
   rowOf,
 } from '@/lib/games/sudoku';
-import { cn } from '@/lib/utils';
+import { cn } from '@chirag127/oriz-ui/lib/utils';
 import { GamePanel, Segmented, Stat, Status } from './controls';
 
 const INITIAL = generate('easy', mulberry32(2026));
@@ -139,7 +139,7 @@ export function SudokuGame() {
           onChange={startNew}
         />
         <div className="flex flex-wrap items-center gap-2">
-          <Button
+          <Button type="button"
             variant={notesMode ? 'default' : 'outline'}
             size="sm"
             aria-pressed={notesMode}
@@ -148,11 +148,11 @@ export function SudokuGame() {
             <PencilIcon aria-hidden="true" />
             Notes {notesMode ? 'on' : 'off'}
           </Button>
-          <Button variant="outline" size="sm" onClick={applyHint} disabled={solved}>
+          <Button type="button" variant="outline" size="sm" onClick={applyHint} disabled={solved}>
             <LightbulbIcon aria-hidden="true" />
             Hint
           </Button>
-          <Button variant="outline" size="sm" onClick={() => startNew(difficulty)}>
+          <Button type="button" variant="outline" size="sm" onClick={() => startNew(difficulty)}>
             <RotateCcwIcon aria-hidden="true" />
             New puzzle
           </Button>
@@ -221,7 +221,7 @@ export function SudokuGame() {
       <fieldset className="mx-auto flex max-w-[432px] flex-wrap justify-center gap-1.5">
         <legend className="sr-only">Number pad</legend>
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
-          <Button
+          <Button type="button"
             key={digit}
             variant="secondary"
             size="sm"
@@ -232,7 +232,7 @@ export function SudokuGame() {
             {digit}
           </Button>
         ))}
-        <Button
+        <Button type="button"
           variant="outline"
           size="sm"
           onClick={() => enterDigit(0)}

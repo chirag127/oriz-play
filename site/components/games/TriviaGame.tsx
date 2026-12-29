@@ -2,11 +2,11 @@
 
 import { RotateCcwIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@chirag127/oriz-ui';
 import { cryptoRng, mulberry32 } from '@/lib/games/random';
 import { buildQuiz, type TriviaCategory, type TriviaQuestion } from '@/lib/games/trivia';
 import { usePlayStore } from '@/lib/store';
-import { cn } from '@/lib/utils';
+import { cn } from '@chirag127/oriz-ui/lib/utils';
 import { GamePanel, Segmented, Stat, Status } from './controls';
 
 type Category = TriviaCategory | 'all';
@@ -61,7 +61,7 @@ export function TriviaGame() {
     <GamePanel className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Segmented label="Trivia category" value={category} options={CATEGORIES} onChange={start} />
-        <Button variant="outline" size="sm" onClick={() => start(category)}>
+        <Button type="button" variant="outline" size="sm" onClick={() => start(category)}>
           <RotateCcwIcon aria-hidden="true" />
           New round
         </Button>
@@ -78,7 +78,7 @@ export function TriviaGame() {
           <Status>
             Round over: {score} of {questions.length} correct.
           </Status>
-          <Button onClick={() => start(category)}>Play another round</Button>
+          <Button type="button" onClick={() => start(category)}>Play another round</Button>
         </div>
       ) : question ? (
         <div className="space-y-4">
@@ -116,7 +116,7 @@ export function TriviaGame() {
               : `${picked === question.answerIndex ? 'Correct!' : `Not quite. The answer is ${question.choices[question.answerIndex]}.`} ${question.fact}`}
           </Status>
           {picked !== null && (
-            <Button onClick={nextQuestion}>
+            <Button type="button" onClick={nextQuestion}>
               {index + 1 >= questions.length ? 'See score' : 'Next question'}
             </Button>
           )}

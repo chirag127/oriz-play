@@ -1,9 +1,7 @@
 'use client';
 
 import { type FormEvent, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Button, Input, Label } from '@chirag127/oriz-ui';
 import { cryptoRng, mulberry32 } from '@/lib/games/random';
 import { checkRiddleAnswer, pickRiddles, type Riddle, type RiddleCategory } from '@/lib/games/riddles';
 import { usePlayStore } from '@/lib/store';
@@ -102,7 +100,7 @@ export function RiddlesGame() {
       </Status>
 
       <div className="flex flex-wrap gap-2">
-        <Button
+        <Button type="button"
           variant="outline"
           size="sm"
           onClick={() => setShowHint(true)}
@@ -110,7 +108,7 @@ export function RiddlesGame() {
         >
           Show hint
         </Button>
-        <Button
+        <Button type="button"
           variant="outline"
           size="sm"
           onClick={() => setResult('revealed')}
@@ -118,7 +116,7 @@ export function RiddlesGame() {
         >
           Reveal answer
         </Button>
-        <Button variant="secondary" size="sm" onClick={next}>
+        <Button type="button" variant="secondary" size="sm" onClick={next}>
           Next riddle
         </Button>
       </div>

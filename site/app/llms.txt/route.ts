@@ -1,4 +1,4 @@
-import { createLlmsTxtHandler } from '@chirag127/seo';
+import { createLlmsTxtHandler } from '@chirag127/oriz-seo';
 import { PLAY_GROUPS, PLAY_TOOLS } from '@/lib/registry';
 
 export const dynamic = 'force-static';

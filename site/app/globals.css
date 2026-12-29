@@ -1,10 +1,11 @@
-@import "@chirag127/oriz-design/globals.css";
-@import "@chirag127/oriz-shell/shell.css";
+@import "@chirag127/oriz-theme/globals.css";
+@import "@chirag127/oriz-theme/shell.css";
+@import "@chirag127/oriz-react/sources.css";
 
 /* Other oriz-kit packages ship built JS; let Tailwind scan them. */
-@source "../node_modules/@chirag127/ai-settings/dist";
-@source "../node_modules/@chirag127/oz-ai/dist";
-@source "../node_modules/@chirag127/ads/dist";
+@source "../node_modules/@chirag127/oriz-ai-settings/dist";
+@source "../node_modules/@chirag127/oriz-ai/dist";
+@source "../node_modules/@chirag127/oriz-ads/dist";
 
 @media print {
   .no-print,

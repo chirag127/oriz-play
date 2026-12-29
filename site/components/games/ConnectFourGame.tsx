@@ -2,7 +2,7 @@
 
 import { RotateCcwIcon } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@chirag127/oriz-ui';
 import {
   at,
   COLS,
@@ -17,7 +17,7 @@ import {
   ROWS,
 } from '@/lib/games/connect-four';
 import { cryptoRng } from '@/lib/games/random';
-import { cn } from '@/lib/utils';
+import { cn } from '@chirag127/oriz-ui/lib/utils';
 import { GamePanel, Segmented, Stat, Status } from './controls';
 
 type Mode = Level | '2p';
@@ -110,7 +110,7 @@ export function ConnectFourGame() {
           ]}
           onChange={(next) => reset(next)}
         />
-        <Button variant="outline" size="sm" onClick={() => reset()}>
+        <Button type="button" variant="outline" size="sm" onClick={() => reset()}>
           <RotateCcwIcon aria-hidden="true" />
           New round
         </Button>
@@ -130,7 +130,7 @@ export function ConnectFourGame() {
           {Array.from({ length: COLS }, (_, col) => {
             const full = at(grid, 0, col) !== 0;
             return (
-              <Button
+              <Button type="button"
                 // biome-ignore lint/suspicious/noArrayIndexKey: fixed 7 columns
                 key={col}
                 variant="secondary"

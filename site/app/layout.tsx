@@ -1,5 +1,5 @@
-import { AdsProvider } from '@chirag127/ads';
-import { shellClasses, themeInitScript } from '@chirag127/oriz-shell/react';
+import { AdsProvider } from '@chirag127/oriz-ads';
+import { shellClasses, themeInitScript } from '@chirag127/oriz-react';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SiteShell } from '@/components/shell/SiteShell';
@@ -29,8 +29,10 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
       <body className={shellClasses.frame.body}>
         {/* Auto ads stay off: they would place ads on AI screens, which Play never allows. */}
         <AdsProvider
-          enabled={process.env.NEXT_PUBLIC_ADS_ENABLED}
-          client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT}
+          enabled={false}
+          client={undefined}
+          consentRevision={1}
+          routeClass="children"
           autoAds={false}
         >
           <SiteShell>{children}</SiteShell>

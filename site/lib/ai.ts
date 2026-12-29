@@ -1,6 +1,6 @@
 'use client';
 
-// Play AI client wrapper around @chirag127/oz-ai and @chirag127/ai-settings.
+// Play AI client wrapper around @chirag127/oriz-ai and @chirag127/oriz-ai-settings.
 // Rule (round 20 ai_kids / round 21): Learning and Play always skip Gemini and never show ads on AI screens.
 import {
   type AiFeature,
@@ -10,8 +10,8 @@ import {
   createSettingsClient,
   privacyFor,
   strictestPrivacy,
-} from '@chirag127/ai-settings';
-import type { AiClient } from '@chirag127/oz-ai';
+} from '@chirag127/oriz-ai-settings';
+import type { AiClient } from '@chirag127/oriz-ai';
 
 /** Story opening helper: the prompt is only the dice roll, so every tier in the default chain may answer. */
 export const STORY_OPENING_FEATURE = {

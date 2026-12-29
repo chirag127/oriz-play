@@ -9,7 +9,7 @@ import {
   RotateCcwIcon,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@chirag127/oriz-ui';
 import {
   addTile,
   type Board,
@@ -22,7 +22,7 @@ import {
 } from '@/lib/games/game-2048';
 import { cryptoRng, mulberry32 } from '@/lib/games/random';
 import { usePlayStore } from '@/lib/store';
-import { cn } from '@/lib/utils';
+import { cn } from '@chirag127/oriz-ui/lib/utils';
 import { GamePanel, Stat, Status } from './controls';
 
 const INITIAL_BOARD = newGame(mulberry32(2048));
@@ -136,11 +136,11 @@ export function Game2048() {
           <Stat label="Top tile" value={highest} />
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={askHint} disabled={over}>
+          <Button type="button" variant="outline" size="sm" onClick={askHint} disabled={over}>
             <LightbulbIcon aria-hidden="true" />
             Hint
           </Button>
-          <Button variant="outline" size="sm" onClick={reset}>
+          <Button type="button" variant="outline" size="sm" onClick={reset}>
             <RotateCcwIcon aria-hidden="true" />
             New game
           </Button>
@@ -171,7 +171,7 @@ export function Game2048() {
 
       <fieldset className="mx-auto flex max-w-[220px] flex-col items-center gap-1.5">
         <legend className="sr-only">Slide controls</legend>
-        <Button
+        <Button type="button"
           variant="secondary"
           size="icon"
           onClick={() => step('up')}
@@ -181,7 +181,7 @@ export function Game2048() {
           <ArrowUpIcon aria-hidden="true" />
         </Button>
         <div className="flex gap-1.5">
-          <Button
+          <Button type="button"
             variant="secondary"
             size="icon"
             onClick={() => step('left')}
@@ -190,7 +190,7 @@ export function Game2048() {
           >
             <ArrowLeftIcon aria-hidden="true" />
           </Button>
-          <Button
+          <Button type="button"
             variant="secondary"
             size="icon"
             onClick={() => step('down')}
@@ -199,7 +199,7 @@ export function Game2048() {
           >
             <ArrowDownIcon aria-hidden="true" />
           </Button>
-          <Button
+          <Button type="button"
             variant="secondary"
             size="icon"
             onClick={() => step('right')}

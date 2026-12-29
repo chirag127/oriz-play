@@ -1,7 +1,7 @@
 'use client';
 
-import type { AiFeature } from '@chirag127/ai-settings';
-import type { AiClient } from '@chirag127/oz-ai';
+import type { AiFeature } from '@chirag127/oriz-ai-settings';
+import type { AiClient } from '@chirag127/oriz-ai';
 import { useEffect, useState } from 'react';
 import { createPlayAiClient, type PlayAiClient } from '@/lib/ai';
 

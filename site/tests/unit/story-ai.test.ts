@@ -1,4 +1,4 @@
-import { createAiSettingsStore, defaultSettings, privacyFor } from '@chirag127/ai-settings';
+import { createAiSettingsStore, defaultSettings, privacyFor } from '@chirag127/oriz-ai-settings';
 import { describe, expect, it } from 'vitest';
 import {
   CHARACTER_CHAT_FEATURE,

@@ -1,10 +1,10 @@
 // Server component around every game: breadcrumbs, heading, the game, how-to steps, visible FAQ (matching the
 // FAQPage JSON-LD), related games and an ad slot. AI screens never get an ad slot.
-import { AdSlot } from '@chirag127/ads';
-import { OrizCardGrid } from '@chirag127/oriz-shell/react';
-import { JsonLd } from '@chirag127/seo';
+import { AdSlot } from '@chirag127/oriz-ads';
+import { OrizCardGrid } from '@chirag127/oriz-react';
+import { JsonLd } from '@chirag127/oriz-seo';
 import type { ReactNode } from 'react';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@chirag127/oriz-ui';
 import { getPlayTool, PLAY_TOOLS, playToolHref, playToolUrl } from '@/lib/registry';
 import { buildGameJsonLd } from '@/lib/seo';
 import { Breadcrumbs } from './Breadcrumbs';

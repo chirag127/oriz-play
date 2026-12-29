@@ -91,7 +91,11 @@ for (const route of ['/play/', '/play/sudoku/'] as const) {
     );
     await expect(page.getByRole('button', { name: /collapse|fold|toggle sidebar/i })).toHaveCount(0);
     const footer = page.locator('footer').last();
-    await expect(footer).toContainText('MIT');
+    await expect(footer).toContainText(`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under`);
+    await expect(footer.getByRole('link', { name: 'MIT', exact: true })).toHaveAttribute(
+      'href',
+      'https://github.com/chirag127/oriz-play',
+    );
     await expect(footer.getByRole('link', { name: 'Cookies', exact: true })).toHaveCount(1);
   });
 }

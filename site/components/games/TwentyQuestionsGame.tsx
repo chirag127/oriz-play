@@ -2,7 +2,7 @@
 
 import { RotateCcwIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@chirag127/oriz-ui';
 import {
   type Answer,
   computeTurn,
@@ -39,7 +39,7 @@ export function TwentyQuestionsGame() {
           <Stat label="Questions" value={`${turn.askedCount}/20`} />
           <Stat label="Still possible" value={turn.candidates.length} />
         </div>
-        <Button variant="outline" size="sm" onClick={reset}>
+        <Button type="button" variant="outline" size="sm" onClick={reset}>
           <RotateCcwIcon aria-hidden="true" />
           Start over
         </Button>
@@ -49,11 +49,11 @@ export function TwentyQuestionsGame() {
         <div className="space-y-3">
           <p className="text-lg font-semibold">{turn.question.text}</p>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={() => answer('yes')}>Yes</Button>
-            <Button variant="secondary" onClick={() => answer('no')}>
+            <Button type="button" onClick={() => answer('yes')}>Yes</Button>
+            <Button type="button" variant="secondary" onClick={() => answer('no')}>
               No
             </Button>
-            <Button variant="outline" onClick={() => answer('unsure')}>
+            <Button type="button" variant="outline" onClick={() => answer('unsure')}>
               Not sure
             </Button>
           </div>
@@ -72,8 +72,8 @@ export function TwentyQuestionsGame() {
           </Status>
           {turn.guess && verdict === null && (
             <div className="flex gap-2">
-              <Button onClick={() => setVerdict('right')}>Yes, that is it</Button>
-              <Button variant="secondary" onClick={() => setVerdict('wrong')}>
+              <Button type="button" onClick={() => setVerdict('right')}>Yes, that is it</Button>
+              <Button type="button" variant="secondary" onClick={() => setVerdict('wrong')}>
                 No
               </Button>
             </div>

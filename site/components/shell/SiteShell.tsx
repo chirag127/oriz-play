@@ -1,7 +1,7 @@
 // Server component: builds the header, sidebar and footer props from lib/registry.ts at build time. The parts come
-// from @chirag127/oriz-shell (oriz-kit), the same shell as every Oriz site. Nothing in the shell is sticky.
+// from @chirag127/oriz-react, the same shell as every Oriz site. Nothing in the shell is sticky.
 // The kit renders plain <a> links, so every href here carries the /play basePath.
-import type { FooterProps, NavItem, PaletteItem, SidebarProps } from '@chirag127/oriz-shell/react';
+import type { OrizFooterProps, NavItem, PaletteItem, SidebarProps } from '@chirag127/oriz-react';
 import type { ReactNode } from 'react';
 import { PLAY_BASE, PLAY_GROUPS, PLAY_TOOLS, playToolUrl } from '@/lib/registry';
 import { PlayShell } from './PlayShell';
@@ -41,7 +41,14 @@ const SEARCH_ITEMS: readonly PaletteItem[] = [
   { label: 'Guides', href: '/blog/', group: 'Oriz' },
 ];
 
-const FOOTER: FooterProps = {
+const FOOTER: OrizFooterProps = {
+  copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `,
+  license: 'MIT',
+  legal: [
+    { label: 'Privacy policy', href: '/legal/privacy/' },
+    { label: 'Terms of use', href: '/legal/terms/' },
+    { label: 'Cookies', href: '/legal/cookies/' },
+  ],
   name: 'Oriz Play',
   blurb: 'Free browser games and story tools. Game logic runs on your device; nothing to install.',
   sectionTitle: 'Play',

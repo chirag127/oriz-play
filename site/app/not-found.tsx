@@ -1,4 +1,4 @@
-import { OrizCardGrid } from '@chirag127/oriz-shell/react';
+import { OrizCardGrid } from '@chirag127/oriz-react';
 import type { Metadata } from 'next';
 import { PLAY_BASE, playToolUrl } from '@/lib/registry';
 

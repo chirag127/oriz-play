@@ -2,7 +2,7 @@
 
 import { LightbulbIcon, RotateCcwIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@chirag127/oriz-ui';
 import { cryptoRng } from '@/lib/games/random';
 import {
   type Cell,
@@ -16,7 +16,7 @@ import {
   play,
   winner,
 } from '@/lib/games/tic-tac-toe';
-import { cn } from '@/lib/utils';
+import { cn } from '@chirag127/oriz-ui/lib/utils';
 import { GamePanel, Segmented, Stat, Status } from './controls';
 
 type Mode = Level | '2p';
@@ -98,11 +98,11 @@ export function TicTacToeGame() {
           onChange={(next) => resetBoard(next)}
         />
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => setHintCell(hint(board, turn))} disabled={over}>
+          <Button type="button" variant="outline" size="sm" onClick={() => setHintCell(hint(board, turn))} disabled={over}>
             <LightbulbIcon aria-hidden="true" />
             Hint
           </Button>
-          <Button variant="outline" size="sm" onClick={() => resetBoard()}>
+          <Button type="button" variant="outline" size="sm" onClick={() => resetBoard()}>
             <RotateCcwIcon aria-hidden="true" />
             New round
           </Button>
