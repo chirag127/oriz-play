@@ -27,6 +27,15 @@ async function expectNoSeriousViolations(page: Page): Promise<void> {
   expect(severe.map((v) => `${v.impact} ${v.id}: ${v.nodes.length}`)).toEqual([]);
 }
 
+async function expectThemeColor(page: Page, color: string): Promise<void> {
+  await expect.poll(async () => {
+    const contents = await page.locator('meta[name="theme-color"]').evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('content')),
+    );
+    return contents.length === 1 && contents.every((content) => content === color);
+  }).toBe(true);
+}
+
 function trackErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on('console', (msg) => {
@@ -67,6 +76,131 @@ for (const route of ALL_ROUTES) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const route of [...ALL_ROUTES, '/play/does-not-exist/']) {
+  test(`theme: ${route} starts light on a dark system without saving a preference`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.addInitScript(() => {
+      const writes: string[] = [];
+      Object.assign(window, { __themeWrites: writes });
+      const set = Storage.prototype.setItem;
+      const remove = Storage.prototype.removeItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key === 'theme') writes.push(`set:${value}`);
+        return set.call(this, key, value);
+      };
+      Storage.prototype.removeItem = function (key) {
+        if (key === 'theme') writes.push('remove');
+        return remove.call(this, key);
+      };
+    });
+    await page.goto(route);
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+    await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
+    await expectThemeColor(page, '#f7f5f0');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+    expect(await page.evaluate(() => (window as Window & { __themeWrites: string[] }).__themeWrites)).toEqual([]);
+  });
+}
+
+for (const [choice, dark] of [['light', false], ['dark', true], ['system', true], ['invalid', false]] as const) {
+  test(`theme: saved ${choice} is respected on a dark system`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.addInitScript((value) => localStorage.setItem('theme', value), choice);
+    await page.goto('/play/sudoku/');
+    await expect(page.locator('html')).toHaveCSS('color-scheme', dark ? 'dark' : 'light');
+    await expectThemeColor(page, dark ? '#111820' : '#f7f5f0');
+  });
+}
+
+for (const choice of ['light', 'dark', 'system'] as const) {
+  test(`theme: saved ${choice} keeps one synchronized theme-color through hydration and reload`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.addInitScript((value) => {
+      localStorage.setItem('theme', value);
+      const failures: string[] = [];
+      Object.assign(window, { __themeMetaFailures: failures });
+      new MutationObserver(() => {
+        const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+        const scheme = document.documentElement?.style.colorScheme;
+        if (metas.length > 1) failures.push(`duplicate: ${metas.length}`);
+        if (metas.length && (scheme === 'light' || scheme === 'dark')) {
+          const expected = scheme === 'dark' ? '#111820' : '#f7f5f0';
+          if (metas.some((meta) => meta.getAttribute('content') !== expected)) failures.push('stale color');
+        }
+      }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['content'] });
+    }, choice);
+    const expected = choice === 'light' ? '#f7f5f0' : '#111820';
+    for (const reload of [false, true]) {
+      if (reload) await page.reload();
+      else await page.goto('/play/sudoku/');
+      await expect(page.locator(`[data-theme-choice="${choice}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expectThemeColor(page, expected);
+      expect(await page.evaluate(() => (window as Window & { __themeMetaFailures: string[] }).__themeMetaFailures)).toEqual([]);
+    }
+    if (choice === 'system') {
+      await page.emulateMedia({ colorScheme: 'light' });
+      await expectThemeColor(page, '#f7f5f0');
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await expectThemeColor(page, '#111820');
+      expect(await page.evaluate(() => (window as Window & { __themeMetaFailures: string[] }).__themeMetaFailures)).toEqual([]);
+    }
+  });
+}
+
+for (const [choice, dark] of [[null, false], ['dark', true], ['system', true], ['invalid', false]] as const) {
+  test(`theme: ${choice ?? 'missing'} preference is applied before hydration`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.route('**/*', (route) => route.request().resourceType() === 'script' ? route.abort() : route.continue());
+    if (choice !== null) await page.addInitScript((value) => localStorage.setItem('theme', value), choice);
+    await page.goto('/play/sudoku/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveCSS('color-scheme', dark ? 'dark' : 'light');
+    await expectThemeColor(page, dark ? '#111820' : '#f7f5f0');
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(choice);
+  });
+}
+
+test('theme: unavailable storage falls back to light', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('Storage unavailable'); } });
+  });
+  await page.goto('/play/');
+  await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
+});
+
+for (const [choice, color] of [['Light', 'light'], ['Dark', 'dark']] as const) {
+  test(`theme: selecting ${choice} persists across pages`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: choice === 'Light' ? 'dark' : 'light' });
+    await page.goto('/play/');
+    await page.locator('summary[aria-label="Theme"]').click();
+    await page.getByRole('button', { name: choice, exact: true }).click();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe(color);
+    await page.goto('/play/sudoku/');
+    await expect(page.locator('html')).toHaveCSS('color-scheme', color);
+    await expectThemeColor(page, color === 'dark' ? '#111820' : '#f7f5f0');
+  });
+}
+
+test('theme: selecting system persists and follows system changes across pages', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/play/');
+  await page.locator('summary[aria-label="Theme"]').click();
+  await page.getByRole('button', { name: 'System', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe('system');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
+  await page.goto('/play/sudoku/');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('system');
+});
 
 for (const route of ['/play/', '/play/sudoku/'] as const) {
   test(`shell: ${route} uses the kit header, sidebar, cards and footer`, async ({ page }) => {
